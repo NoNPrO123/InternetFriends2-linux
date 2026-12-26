@@ -1,0 +1,111 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Launcher.App.Views.SettingsWindow"
+        Title="Настройки лаунчера — Internet Friends 2"
+        Width="820" Height="680"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B0B0F"
+        Foreground="White">
+  <Window.Styles>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="22"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#D9CBE4"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="#918994"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#8F30E0"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#433D46"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="TextBox.field">
+      <Setter Property="Background" Value="#0D0D12"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#3C3C4C"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="32,24,32,24" RowDefinitions="Auto,*,Auto">
+    <StackPanel Grid.Row="0" Spacing="4">
+      <TextBlock Classes="title" Text="Настройки лаунчера"/>
+      <TextBlock Classes="muted" Text="Параметры запуска Minecraft 1.21.1, память и диагностика"/>
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="340,18,398" Margin="0,18,0,0">
+      <!-- Launcher column -->
+      <Border Grid.Column="0" Background="#13131B" BorderBrush="#2C2C38" BorderThickness="1" CornerRadius="16" Padding="22">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Лаунчер" Foreground="#C4B5FD" FontSize="15" FontWeight="Bold"/>
+          <TextBlock Text="Версия: 1.0.27 (Linux port)" Foreground="#C4BBC7" FontSize="12"/>
+          <TextBlock Text="Internet Friends 2 · online / offline" Classes="muted"/>
+          <Button Classes="secondary" Content="ОТКРЫТЬ ПАПКУ ЛОГОВ" Height="42" Click="OnOpenLogsClick"/>
+          <Button Classes="secondary" Content="ЭКСПОРТ ЛОГОВ (ZIP)" Height="42" Click="OnExportLogsClick"/>
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Лаунчер проверяет сборку при нажатии «Играть»."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Game column -->
+      <Border Grid.Column="2" Background="#13131B" BorderBrush="#2C2C38" BorderThickness="1" CornerRadius="16" Padding="22">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Игра и Java" Foreground="#C4B5FD" FontSize="15" FontWeight="Bold"/>
+          <CheckBox Name="LaunchAfterCheck" Content="Запускать игру после установки"/>
+          <CheckBox Name="HideLauncherCheck" Content="Скрывать лаунчер после запуска игры"/>
+
+          <TextBlock Classes="caption" Text="ПАПКА ИГРЫ" Margin="0,8,0,0"/>
+          <Grid ColumnDefinitions="*,8,48">
+            <TextBox Name="GameDirectoryBox" Grid.Column="0" Classes="field" Height="34"/>
+            <Button Grid.Column="2" Classes="primary" Content="…" Height="36" Click="OnBrowseGameDirectoryClick"/>
+          </Grid>
+
+          <TextBlock Classes="caption" Text="СВОЙ ПУТЬ К JAVA" Margin="0,8,0,0"/>
+          <Grid ColumnDefinitions="*,8,48">
+            <TextBox Name="JavaPathBox" Grid.Column="0" Classes="field" Height="34"
+                     PlaceholderText="Автоматически найденная Java 21"/>
+            <Button Grid.Column="2" Classes="primary" Content="…" Height="36" Click="OnBrowseJavaClick"/>
+          </Grid>
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Выберите java. Оставьте пустым для автоматического поиска Java лаунчером."/>
+
+          <TextBlock Classes="caption" Text="РАСПРЕДЕЛЕНИЕ ПАМЯТИ" Margin="0,8,0,0"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Name="MemoryValueText" Grid.Column="0" FontWeight="Bold" FontSize="12" Foreground="White"/>
+            <TextBlock Name="MemoryLimitText" Grid.Column="1" Classes="muted"/>
+          </Grid>
+          <Slider Name="MemorySlider" Minimum="512" Maximum="16384" TickFrequency="512"
+                  SmallChange="512" LargeChange="512"/>
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Для этой сборки обычно достаточно 6 ГБ. Часть памяти нужна системе."/>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,18,0,0">
+      <Button Classes="secondary" Content="Отмена" Width="112" Height="42" Click="OnCancelClick"/>
+      <Button Classes="primary" Content="Сохранить" Width="126" Height="42" Click="OnSaveClick"/>
+    </StackPanel>
+  </Grid>
+</Window>

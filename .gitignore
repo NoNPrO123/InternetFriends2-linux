@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.user
+
+# Original Windows binary / decompilation artifacts (reference only)
+InternetFriends2.exe
+decompiled/
+extracted/

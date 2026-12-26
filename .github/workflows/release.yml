@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet run --project src/Launcher.Tests -c Release
+
+      - name: Publish linux-x64
+        run: dotnet publish src/Launcher.App/Launcher.App.csproj -c Release -r linux-x64 --self-contained true -o dist/linux-x64
+
+      - name: Pack release archive
+        run: |
+          cd dist
+          tar -czf internetfriends2-linux-x64.tar.gz linux-x64
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/internetfriends2-linux-x64.tar.gz
+          generate_release_notes: true

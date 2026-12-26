@@ -1,0 +1,150 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Launcher.App.Controls"
+        x:Class="Launcher.App.Views.MainWindow"
+        Title="Internet Friends 2"
+        Icon="/Assets/snowflake.ico"
+        Width="1120" Height="680"
+        MinWidth="900" MinHeight="600"
+        Background="#0B0B0F"
+        Foreground="White"
+        WindowDecorations="None"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Purple" Color="#C4B5FD"/>
+    <SolidColorBrush x:Key="Muted" Color="#A1A1AA"/>
+    <SolidColorBrush x:Key="Glass" Color="#AC0C0C13"/>
+    <SolidColorBrush x:Key="ButtonBg" Color="#21212C"/>
+    <SolidColorBrush x:Key="ButtonHover" Color="#363546"/>
+  </Window.Resources>
+
+  <Window.Styles>
+    <Style Selector="Button.action">
+      <Setter Property="Background" Value="#21212C"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#4CFFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.action:pointerover">
+      <Setter Property="Background" Value="#383746"/>
+    </Style>
+    <Style Selector="Button.win">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#F5F2FA"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.win:pointerover">
+      <Setter Property="Background" Value="#4BFFFFFF"/>
+    </Style>
+    <Style Selector="Button.close:pointerover">
+      <Setter Property="Background" Value="#D2E8414B"/>
+    </Style>
+    <Style Selector="Button.play">
+      <Setter Property="Background" Value="#7C3AED"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#69FFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.play:pointerover">
+      <Setter Property="Background" Value="#9154F5"/>
+    </Style>
+    <Style Selector="TextBox.nick">
+      <Setter Property="Background" Value="#191822"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#3C3C4C"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="8,4"/>
+    </Style>
+  </Window.Styles>
+
+  <Border ClipToBounds="True" CornerRadius="0">
+    <Grid>
+      <Image Source="/Assets/background.png" Stretch="UniformToFill"/>
+      <Border>
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#C80B0B10" Offset="0"/>
+            <GradientStop Color="#140B0B10" Offset="0.22"/>
+            <GradientStop Color="#180A0A0F" Offset="0.62"/>
+            <GradientStop Color="#D70A0A0F" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <controls:SnowOverlay/>
+
+      <!-- Header -->
+      <Grid VerticalAlignment="Top" Height="86">
+        <Border Background="Transparent" PointerPressed="OnHeaderPointerPressed"/>
+        <Image Source="/Assets/logo.png" Width="220" Height="58"
+               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="28,20,0,0" IsHitTestVisible="False"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Classes="win" Content="—" Click="OnMinimizeClick"/>
+          <Button Classes="win" Content="☐" Click="OnMaximizeClick"/>
+          <Button Classes="win close" Content="✕" Click="OnCloseClick"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Bottom dock -->
+      <Border VerticalAlignment="Bottom" Margin="24,0,24,24" Height="154"
+              Background="#AC0C0C13" BorderBrush="#41FFFFFF" BorderThickness="1" CornerRadius="19"
+              Padding="0">
+        <Grid ColumnDefinitions="280,*,260" Margin="0">
+          <!-- Profile column -->
+          <StackPanel Grid.Column="0" Margin="20,15,16,12" Spacing="8">
+            <TextBlock Text="ПРОФИЛЬ" Foreground="{StaticResource Purple}" FontSize="10" FontWeight="Bold"/>
+            <TextBlock Name="AccountText" Text="MICROSOFT / MINECRAFT JAVA" Foreground="White"
+                       FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+            <TextBox Name="NickBox" Classes="nick" MaxLength="16" Height="32"
+                     TextChanged="OnNickChanged"/>
+            <Button Name="LoginButton" Classes="action" Content="ВОЙТИ ЧЕРЕЗ MICROSOFT"
+                    Height="42" Click="OnLoginClick"/>
+            <Button Name="ModeButton" Classes="action" Content="ПЕРЕЙТИ В ОФЛАЙН"
+                    Height="42" Click="OnModeClick"/>
+          </StackPanel>
+
+          <!-- Status column -->
+          <Grid Grid.Column="1" Margin="16,15,16,12" RowDefinitions="18,*,18,18">
+            <TextBlock Grid.Row="0" Text="СБОРКА" Foreground="{StaticResource Purple}" FontSize="10" FontWeight="Bold"/>
+            <Border Grid.Row="1" Background="#6808080E" CornerRadius="9" Padding="12,6" Margin="0,4,0,4">
+              <Grid RowDefinitions="*,Auto">
+                <TextBlock Name="StatusText" Grid.Row="0" Text="Выберите способ входа и нажмите «Играть»."
+                           Foreground="#E8E4EF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <ProgressBar Name="ProgressBar" Grid.Row="1" Height="4" Minimum="0" Maximum="100"
+                             IsVisible="False" Margin="0,4,0,0" Foreground="#8B5CF6" Background="#50FFFFFF"/>
+              </Grid>
+            </Border>
+            <TextBlock Grid.Row="2" Text="MC 1.21.1  ·  FABRIC 0.19.3" Foreground="#D7D2E0"
+                       FontSize="10" FontWeight="Bold" VerticalAlignment="Bottom"/>
+          </Grid>
+
+          <!-- Action column -->
+          <Grid Grid.Column="2" Margin="2,16,18,12" RowDefinitions="90,*,30,30">
+            <Button Name="PlayButton" Grid.Row="0" Classes="play" Content="▶   ИГРАТЬ" Click="OnPlayClick"/>
+            <Grid Grid.Row="2" ColumnDefinitions="*,8,*">
+              <Button Grid.Column="0" Classes="action" Content="ПАПКА" Click="OnFolderClick"/>
+              <Button Grid.Column="2" Classes="action" Content="НАСТРОЙКИ" Click="OnSettingsClick"/>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

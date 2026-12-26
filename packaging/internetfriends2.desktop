@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Internet Friends 2
+Comment=Launcher for Internet Friends 2 (Minecraft Java / Fabric)
+Exec=InternetFriends2
+Icon=internetfriends2
+Terminal=false
+Categories=Game;
+StartupWMClass=InternetFriends2

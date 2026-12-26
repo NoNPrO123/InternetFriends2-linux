@@ -1,0 +1,22 @@
+name: Linux build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test
+        run: dotnet run --project src/Launcher.Tests -c Release
+      - name: Publish
+        run: dotnet publish src/Launcher.App/Launcher.App.csproj -c Release -r linux-x64 --self-contained true -o dist/linux-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: internetfriends2-linux-x64
+          path: dist/linux-x64
