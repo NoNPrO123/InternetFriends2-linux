@@ -9,7 +9,7 @@
 set -euo pipefail
 
 # Change this after creating the GitHub repository.
-REPO="${IF2_REPO:-OWNER/REPO}"
+REPO="${IF2_REPO:-NoNPrO123/InternetFriends2-linux}"
 ASSET="internetfriends2-linux-x64.tar.gz"
 PREFIX="${PREFIX:-$HOME/.local}"
 
@@ -21,7 +21,7 @@ if [[ -x "$SCRIPT_DIR/dist/linux-x64/InternetFriends2" ]]; then
 elif [[ -x "$SCRIPT_DIR/InternetFriends2" ]]; then
   SOURCE_DIR="$SCRIPT_DIR"
 else
-  if [[ "$REPO" == "OWNER/REPO" ]]; then
+  if [[ -z "$REPO" ]]; then
     echo "Не задан GitHub-репозиторий. Укажите REPO в install.sh или установите IF2_REPO=user/repo." >&2
     exit 1
   fi

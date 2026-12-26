@@ -57,6 +57,42 @@ dist/linux-x64/             собранный Linux-бинарник
 ~/.local/bin/InternetFriends2
 ```
 
+## Публикация на GitHub
+
+1. Создайте пустой репозиторий на GitHub, например `username/internetfriends2-linux`.
+2. Замените `NoNPrO123/InternetFriends2-linux` в `install.sh` и `IF2_REPO` при необходимости.
+3. Залейте исходники:
+
+```bash
+git init
+git add .
+git commit -m "Linux port of Internet Friends 2 launcher"
+git branch -M main
+git remote add origin https://github.com/NoNPrO123/InternetFriends2-linux.git
+git push -u origin main
+```
+
+4. Сделайте релиз — GitHub Actions сам соберёт архив и прикрепит его:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+5. После публикации релиза установка одной командой:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NoNPrO123/InternetFriends2-linux/main/install.sh | bash
+```
+
+Или с явным указанием репозитория:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NoNPrO123/InternetFriends2-linux/main/install.sh | IF2_REPO=NoNPrO123/InternetFriends2-linux bash
+```
+
+> Для работы ссылки `releases/latest/download/...` нужен хотя бы один опубликованный тег `v*`. До этого используйте локальную установку `./install.sh`.
+
 ## Данные
 
 По аналогии с оригиналом данные хранятся в `~/.local/share/InternetFriends2` (или `$XDG_DATA_HOME/InternetFriends2`):
